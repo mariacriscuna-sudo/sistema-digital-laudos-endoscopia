@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="cabecalho">
+  <h1>Exames</h1>
+  <a class="botao" href="/exames/novo?perfil={{ perfil | urlencode }}">Novo exame</a>
+</div>
+<form class="painel filtros" method="get">
+  <input type="hidden" name="perfil" value="{{ perfil }}">
+  <label>Paciente fictício<select name="paciente">
+    <option value="">Todos</option>
+    {% if busca and busca not in pacientes %}<option selected>{{ busca }}</option>{% endif %}
+    {% for opcao in pacientes %}<option{% if busca == opcao %} selected{% endif %}>{{ opcao }}</option>{% endfor %}
+  </select></label>
+  <label>Datas com exames<select name="data_sugerida" id="data-sugerida"
+      onchange="document.getElementById('data-calendario').value = ''">
+    <option value="">Todas</option>
+    {% for opcao in datas %}
+    <option value="{{ opcao }}"{% if data_sugerida == opcao %} selected{% endif %}>{{ opcao[8:10] }}/{{ opcao[5:7] }}/{{ opcao[:4] }}</option>
+    {% endfor %}
+  </select></label>
+  <label>Data pelo calendário<input type="date" name="data" id="data-calendario" value="{{ data }}"
+      onchange="document.getElementById('data-sugerida').value = ''"></label>
+  <label>Tipo<select name="tipo">
+    <option value="">Todos</option>
+    {% for opcao in tipos %}<option{% if tipo == opcao %} selected{% endif %}>{{ opcao }}</option>{% endfor %}
+  </select></label>
+  <div class="acoes"><button type="submit">Buscar</button><a href="/?perfil={{ perfil | urlencode }}">Limpar</a></div>
+</form>
+<section class="painel resultados" aria-labelledby="resultados">
+  <h2 id="resultados">Resultados <span>{{ exames | length }}</span></h2>
+  {% if exames %}
+  <div class="tabela">
+    <table role="table" aria-labelledby="resultados">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Paciente</th><th role="columnheader" scope="col">Tipo</th><th role="columnheader" scope="col">Data</th><th role="columnheader" scope="col">Médico</th><th role="columnheader" scope="col">Laudo</th></tr></thead>
+      <tbody role="rowgroup">
+        {% for exame in exames %}
+        <tr role="row">
+          <th role="rowheader" scope="row">{{ exame.paciente }}</th><td role="cell"><span class="rotulo-mobile" aria-hidden="true">Tipo</span>{{ exame.tipo }}</td>
+          <td role="cell"><span class="rotulo-mobile" aria-hidden="true">Data</span><time datetime="{{ exame.data }}">{{ exame.data[8:10] }}/{{ exame.data[5:7] }}/{{ exame.data[:4] }}</time></td>
+          <td role="cell"><span class="rotulo-mobile" aria-hidden="true">Médico</span>{{ exame.medico }}</td>
+          <td role="cell"><a href="/exames/{{ exame._id }}?perfil={{ perfil | urlencode }}">Ver laudo<span class="sr"> de {{ exame.paciente }}</span></a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>Nenhum exame encontrado para os filtros selecionados.</p>
+  {% endif %}
+</section>
+{% endblock %}

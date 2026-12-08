@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Exames{% endblock %} | Laudos de Endoscopia</title>
+  <meta name="theme-color" content="#781526">
+  <link rel="manifest" href="/static/manifest.webmanifest" type="application/manifest+json">
+  <link rel="apple-touch-icon" href="/static/icone-180.png">
+  <link rel="icon" href="/static/icone-192.png" type="image/png">
+  <script src="/static/pwa.js" defer></script>
+  <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container barra">
+      <a class="marca" href="/?perfil={{ perfil | urlencode }}">
+        <img class="marca-emblema" src="/static/imagens/emblema-bombeiros.png" width="800" height="800" alt="Emblema dos Bombeiros">
+        <span class="marca-texto">
+          <span class="marca-titulo">Sistema Digital de Laudos de Endoscopia</span>
+          <span class="marca-subtitulo">Endoscopia • Colonoscopia • CPRE</span>
+        </span>
+      </a>
+      <nav aria-label="Perfis simulados">
+        <span>Perfil simulado</span>
+        {% for opcao in perfis %}
+        <a href="{{ "/exames/novo?perfil=" ~ (opcao | urlencode) if request.method == "POST" else request.url.include_query_params(perfil=opcao) }}"{% if perfil == opcao %} aria-current="true"{% endif %}>{{ opcao }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <aside class="aviso">
+      <strong>DEMONSTRAÇÃO — DADOS FICTÍCIOS</strong>
+      <span>Protótipo acadêmico local. Não está pronto para uso clínico.</span>
+    </aside>
+    {% block conteudo %}{% endblock %}
+  </main>
+</body>
+</html>

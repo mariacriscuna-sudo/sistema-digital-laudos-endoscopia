@@ -1,0 +1,38 @@
+# Configuração e credenciais locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Dados, bancos locais e dumps
+/data/
+/db/
+/dumps/
+/backups/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.bson
+*.dump
+*.sql.gz
+*.archive
+*.bak
+
+# Caches e arquivos gerados
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+*.log
+
+# Originais duplicados das imagens
+/imagem/
