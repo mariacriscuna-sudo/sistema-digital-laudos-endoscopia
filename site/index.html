@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#781526">
+  <title>Exames | Laudos de Endoscopia</title>
+  <link rel="icon" href="imagens/icone.png" type="image/png">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="exames.js" defer></script>
+  <script src="lista.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="container barra">
+      <a class="marca" href="index.html">
+        <img class="marca-emblema" src="imagens/emblema-bombeiros.png" width="800" height="800" alt="Emblema dos Bombeiros">
+        <span class="marca-texto">
+          <span class="marca-titulo">Sistema Digital de Laudos de Endoscopia</span>
+          <span class="marca-subtitulo">Endoscopia • Colonoscopia • CPRE</span>
+        </span>
+      </a>
+    </div>
+  </header>
+  <main class="container">
+    <aside class="aviso">
+      <strong>DEMONSTRAÇÃO — DADOS FICTÍCIOS</strong>
+      <span>Demonstração acadêmica. Não inserir nem usar dados de pacientes reais.</span>
+    </aside>
+    <noscript><p>Ative o JavaScript para consultar os exames demonstrativos.</p></noscript>
+    <h1>Exames</h1>
+    <form class="painel filtros" id="filtros" hidden>
+      <label>Paciente fictício<select name="paciente"><option value="">Todos</option></select></label>
+      <label>Datas com exames<select name="dataSugerida"><option value="">Todas</option></select></label>
+      <label>Data pelo calendário<input type="date" name="data"></label>
+      <label>Tipo<select name="tipo"><option value="">Todos</option></select></label>
+      <div class="acoes"><button type="submit">Buscar</button><button type="reset" class="botao-secundario">Limpar</button></div>
+    </form>
+    <section class="painel resultados" aria-labelledby="resultados" hidden>
+      <h2 id="resultados">Resultados <span id="total" role="status"></span></h2>
+      <p id="vazio" role="status" hidden>Nenhum exame encontrado para os filtros selecionados.</p>
+      <div class="tabela">
+        <table role="table" aria-labelledby="resultados">
+          <thead role="rowgroup"><tr role="row">
+            <th role="columnheader" scope="col">Paciente</th>
+            <th role="columnheader" scope="col">Tipo</th>
+            <th role="columnheader" scope="col">Data</th>
+            <th role="columnheader" scope="col">Médico</th>
+            <th role="columnheader" scope="col">Laudo</th>
+          </tr></thead>
+          <tbody role="rowgroup"></tbody>
+        </table>
+      </div>
+    </section>
+    <template id="linha-exame">
+      <tr role="row">
+        <th role="rowheader" scope="row"></th>
+        <td role="cell"><span class="rotulo-mobile" aria-hidden="true">Tipo</span><span data-tipo></span></td>
+        <td role="cell"><span class="rotulo-mobile" aria-hidden="true">Data</span><time></time></td>
+        <td role="cell"><span class="rotulo-mobile" aria-hidden="true">Médico</span><span data-medico></span></td>
+        <td role="cell"><a>Ver laudo</a></td>
+      </tr>
+    </template>
+  </main>
+</body>
+</html>

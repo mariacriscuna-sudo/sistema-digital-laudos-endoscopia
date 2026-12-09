@@ -1,27 +1,11 @@
 # Requisitos
 
-## Funcionais
-
 | ID | Requisito |
 |---|---|
-| RF01 | Cadastrar pacientes fictícios. |
-| RF02 | Cadastrar exame com tipo, data, médico e paciente. |
-| RF03 | Disponibilizar inicialmente endoscopia, colonoscopia e CPRE. |
-| RF04 | Elaborar, salvar e atualizar um laudo demonstrativo associado ao exame. |
-| RF05 | Associar imagens sintéticas ou referências do acervo de demonstração. |
-| RF06 | Buscar exames por paciente do catálogo, datas registradas ou calendário e tipo, com filtros combináveis. Uma busca sem critérios lista todos os exames e uma busca sem correspondências informa o resultado na própria tela. |
-| RF07 | Consultar o laudo salvo e imprimir uma segunda via identificada como demonstrativa. A ação **Enviar PDF (demonstração)** só informa que a transmissão é simulada. |
-| RF08 | Autenticar usuários e aplicar permissões por perfil. As permissões específicas de médico e secretaria são hipóteses a validar com a instituição. |
-| RF09 | Registrar usuário e momento da criação e da última alteração de cada laudo. |
+| RF01 | Listar três exames fictícios de Endoscopia, Colonoscopia e CPRE. |
+| RF02 | Filtrar por paciente, data registrada ou pelo calendário, e tipo. Os critérios são combináveis. |
+| RF03 | Buscar sem critérios mostra todos. Uma seleção sem correspondência mostra mensagem na lista. |
+| RF04 | Abrir laudo demonstrativo e segunda via, com opção de impressão. |
+| RF05 | A ação **Enviar PDF (demonstração)** mostra um aviso local, sem transmissão. |
 
-## Não funcionais
-
-- Usar dados fictícios em cadastros, exemplos e materiais de apresentação. Identificar a imagem ilustrativa de endoscopia como material de referência, sem vínculo clínico.
-- Armazenar arquivos de imagem separadamente, com metadados e referências no MongoDB.
-- Verificar autorização no servidor para operações e acesso a laudos e imagens.
-- Manter segredos fora do repositório e preparar um ambiente local reproduzível com Docker Compose.
-- Identificar o caráter acadêmico na apresentação e nas saídas de impressão.
-
-## Escopo
-
-A demonstração local implementa RF02, RF03, RF06 e RF07. Usa catálogos fictícios fixos em vez de cadastro de pacientes (RF01). Exibe texto fixo em vez de edição de laudos (RF04), uma imagem ilustrativa fixa por tipo, disponível apenas em endoscopia (RF05) e seleção visual de perfil (RF08). Autenticação, autorização, autoria de laudos (RF09) e eventual demonstração online ficam para avaliação posterior. Estão fora do escopo a migração de dados reais, a integração com equipamentos, a assinatura digital e o uso clínico. O cadastro de tipos pela interface, o envio de imagens e a visibilidade entre médicos estão em revisão.
+A interface deve manter a identidade vermelha e laranja sobre fundo branco, ser legível em celular e identificar os dados fictícios e a imagem ilustrativa. O site usa apenas HTML, CSS e JavaScript em `site/`. Ficam fora do escopo cadastro, edição, envio real de arquivos, API, backend, banco, persistência, perfis autenticados e PWA offline.

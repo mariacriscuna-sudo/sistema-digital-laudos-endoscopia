@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#781526">
+  <title>Laudo demonstrativo | Laudos de Endoscopia</title>
+  <link rel="icon" href="imagens/icone.png" type="image/png">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="exames.js" defer></script>
+  <script src="laudo.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="container barra">
+      <a class="marca" href="index.html">
+        <img class="marca-emblema" src="imagens/emblema-bombeiros.png" width="800" height="800" alt="Emblema dos Bombeiros">
+        <span class="marca-texto">
+          <span class="marca-titulo">Sistema Digital de Laudos de Endoscopia</span>
+          <span class="marca-subtitulo">Endoscopia • Colonoscopia • CPRE</span>
+        </span>
+      </a>
+    </div>
+  </header>
+  <main class="container">
+    <aside class="aviso">
+      <strong>DEMONSTRAÇÃO — DADOS FICTÍCIOS</strong>
+      <span>Demonstração acadêmica. Não inserir nem usar dados de pacientes reais.</span>
+    </aside>
+    <noscript><p>Ative o JavaScript para consultar os exames demonstrativos.</p></noscript>
+    <a class="voltar" href="index.html">← Voltar aos exames</a>
+    <div class="cabecalho">
+      <h1 id="titulo">Laudo demonstrativo</h1>
+      <a id="segunda-via" class="botao acao-impressao" hidden>Abrir segunda via</a>
+      <div id="acoes-segunda-via" class="acoes acoes-segunda-via acao-impressao" hidden>
+        <button type="button" id="imprimir">Imprimir</button>
+        <button type="button" id="enviar-pdf">Enviar PDF (demonstração)</button>
+      </div>
+    </div>
+    <p id="aviso-envio-pdf" class="aviso-envio-pdf acao-impressao" role="status"></p>
+    <p class="dica-impressao" hidden>Se necessário, use a opção Imprimir no menu do navegador.</p>
+    <article class="painel laudo" hidden>
+      <h2 id="tipo"></h2>
+      <dl>
+        <div><dt>Paciente</dt><dd id="paciente"></dd></div>
+        <div><dt>Data do exame</dt><dd><time id="data"></time></dd></div>
+        <div><dt>Médico</dt><dd id="medico"></dd></div>
+      </dl>
+      <h2>Texto do laudo</h2>
+      <p id="texto-laudo"></p>
+      <div id="imagem-laudo"></div>
+    </article>
+    <template id="figura-endoscopia">
+      <figure class="figura-laudo">
+        <figcaption>IMAGEM ILUSTRATIVA — USO DEMONSTRATIVO</figcaption>
+        <img src="imagens/endoscopia-ilustrativa.png" width="552" height="660" alt="Montagem ilustrativa de endoscopia com seis quadros">
+        <p>Imagem de referência, sem vínculo com este exame fictício.</p>
+        <a class="ampliar-imagem" href="imagens/endoscopia-ilustrativa.png" target="_blank" rel="noopener">Abrir imagem em tamanho original (nova aba)</a>
+      </figure>
+    </template>
+  </main>
+</body>
+</html>

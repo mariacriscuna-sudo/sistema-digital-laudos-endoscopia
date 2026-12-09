@@ -36,3 +36,6 @@ __pycache__/
 
 # Originais duplicados das imagens
 /imagem/
+
+# Arquivos locais da Vercel
+.vercel/
